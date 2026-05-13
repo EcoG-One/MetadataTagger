@@ -2,7 +2,7 @@
 Discogs API integration module.
 Handles all interactions with the Discogs API for album/track metadata retrieval.
 """
-
+import os
 import logging
 import time
 from typing import List, Dict, Optional
@@ -12,9 +12,9 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 logger = logging.getLogger(__name__)
 
 # Discogs API credentials
-CONSUMER_KEY = "hMNvxxDDlCjDRaiNBNqu"
-CONSUMER_SECRET = "EIhampIcfkyKRGXYEhNEFKqhIXRPTKvA"
-USER_AGENT = "MetadataTagger/0.9 (contact: ecog@outlook.de)"
+CONSUMER_KEY = os.environ.get("Consumer_Key")
+CONSUMER_SECRET = os.environ.get("Consumer_Secret")
+USER_AGENT = os.environ.get("User-Agent")
 DISCOGS_API_BASE = "https://api.discogs.com"
 
 
